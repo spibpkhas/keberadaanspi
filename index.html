@@ -435,7 +435,6 @@
                             <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-amber-600 peer-checked:bg-amber-600 peer-checked:text-white text-navy-900 text-center transition h-full flex flex-col justify-center">
                                 <i class="fa-solid fa-umbrella-beach text-sm mb-1 block"></i>
                                 <span class="text-[11px] font-extrabold block leading-tight">CUTI</span>
-                                <span class="text-[9px] opacity-80 block mt-0.5">Cuti Rasmi / Perubatan</span>
                             </div>
                         </label>
                     </div>
@@ -461,15 +460,17 @@
                 <div id="hybrid-work-fields" class="space-y-3.5">
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800">Masa (Dari - Hingga)</label>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800">Masa</label>
                             <span class="text-[10px] font-semibold text-slate-500">Kosongkan jika sepanjang hari</span>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Dari</label>
                                 <input type="time" id="hybrid-time-start"
                                        class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
                             </div>
                             <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Hingga</label>
                                 <input type="time" id="hybrid-time-end"
                                        class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
                             </div>
@@ -492,62 +493,30 @@
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Catatan (Sekiranya Ada)</label>
-                        <textarea id="hybrid-notes" rows="2"
-                                  placeholder="Maklumat tambahan (pilihan)..."
-                                  class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700"></textarea>
-                    </div>
-                </div>
-
-                <!-- PECAHAN BORANG 2: TIADA DI PEJABAT (URUSAN PERIBADI) -->
-                <div id="personal-out-fields" class="hidden space-y-3.5">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Masa (Dari - Hingga) *</label>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <input type="time" id="personal-time-start"
-                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
-                            </div>
-                            <div>
-                                <input type="time" id="personal-time-end"
-                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Sebab *</label>
-                        <input type="text" id="personal-reason"
-                               placeholder="Contoh: Janji temu klinik / Urusan keluarga / Pelepasan waktu bekerja"
-                               class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Lokasi *</label>
-                        <input type="text" id="personal-location"
-                               placeholder="Contoh: Klinik Kesihatan Putrajaya / Sekolah Anak"
-                               class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Catatan (Sekiranya Ada)</label>
                         <textarea id="personal-notes" rows="2"
                                   placeholder="Maklumat tambahan (pilihan)..."
                                   class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700"></textarea>
                     </div>
                 </div>
 
-                <!-- PECAHAN BORANG 3: CUTI (Jenis Cuti di atas, Masa & Catatan) -->
+                <!-- PECAHAN BORANG 3: CUTI (Jenis Cuti di atas, Masa tidak wajib & Catatan) -->
                 <div id="cuti-fields" class="hidden space-y-3.5">
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Masa Mula</label>
-                            <input type="time" id="cuti-time-start" value="08:00"
-                                   class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800">Masa</label>
+                            <span class="text-[10px] font-semibold text-slate-500">Tidak wajib diisi</span>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Masa Tamat</label>
-                            <input type="time" id="cuti-time-end" value="17:00"
-                                   class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Dari</label>
+                                <input type="time" id="cuti-time-start"
+                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Hingga</label>
+                                <input type="time" id="cuti-time-end"
+                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
+                            </div>
                         </div>
                     </div>
 
@@ -777,7 +746,7 @@
                                         <th class="py-2.5 px-3">Nama Staf & Jawatan</th>
                                         <th class="py-2.5 px-3">Kategori</th>
                                         <th class="py-2.5 px-3">Perkara / Jenis Cuti</th>
-                                        <th class="py-2.5 px-3">Butiran, Masa & Catatan</th>
+                                        <th class="py-2.5 px-3">Butiran & Masa</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-report-tbody" class="divide-y divide-slate-100"></tbody>
@@ -786,82 +755,24 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: PENGURUSAN PENGUMUMAN (MAKSIMUM 5 PENGUMUMAN & PILIH AKTIF) -->
+                <!-- TAB 2: PENGURUSAN PENGUMUMAN (MAKSIMUM 5 PENGUMUMAN DENGAN DROPDOWN EDIT DI BAWAH KOTAK) -->
                 <div id="admin-tab-announcement" class="hidden space-y-5">
-                    <!-- Senarai 5 Slot Pengumuman -->
+                    <!-- Senarai 5 Slot Pengumuman & Dropdown Kemaskini -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navy-900">
                                     Senarai Slot Pengumuman Sektor (Maksimum 5 Pengumuman)
                                 </h4>
-                                <p class="text-[11px] text-slate-600">Pilih pengumuman yang hendak diaktifkan pada paparan hadapan atau klik Edit untuk kemaskini.</p>
+                                <p class="text-[11px] text-slate-600">Pilih pengumuman yang hendak diaktifkan pada paparan hadapan atau klik Edit untuk buka ruangan kemaskini di bawah kotak.</p>
                             </div>
                             <button type="button" onclick="deactivateAllAnnouncements()"
                                     class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition cursor-pointer">
                                 <i class="fa-solid fa-eye-slash mr-1"></i> Nyahaktif Semua Paparan
                             </button>
                         </div>
-                        <div id="announcement-slots-list" class="grid grid-cols-1 gap-2.5">
-                            <!-- Dijana oleh JS -->
-                        </div>
-                    </div>
-
-                    <!-- Borang Kemaskini Slot Pengumuman Dipilih -->
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <h4 id="ann-editor-heading" class="text-sm font-extrabold text-navy-900">Kemaskini Slot Pengumuman #1</h4>
-                                <p class="text-xs text-slate-600">Pengumuman aktif akan pop-up serta-merta apabila aplikasi dibuka dan melekat di atas tarikh.</p>
-                            </div>
-                            <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-xl border border-amber-300 shadow-2xs">
-                                <input type="checkbox" id="ann-active-toggle" class="w-4 h-4 accent-navy-900 rounded">
-                                <span class="text-xs font-extrabold text-navy-900">Aktifkan Di Paparan Hadapan</span>
-                            </label>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-navy-800 mb-1">Mod Paparan Pengumuman</label>
-                                <select id="ann-mode-select" onchange="toggleAnnouncementInputs()"
-                                        class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-navy-900">
-                                    <option value="TEXT_AND_IMAGE">Teks dan Gambar</option>
-                                    <option value="TEXT_ONLY">Teks Sahaja</option>
-                                    <option value="IMAGE_ONLY">Gambar Sahaja</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-navy-800 mb-1">Tajuk Pengumuman</label>
-                                <input type="text" id="ann-title-input" placeholder="Contoh: Perhimpunan Bulanan & Taklimat Sektor"
-                                       class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-navy-900">
-                            </div>
-                        </div>
-
-                        <div id="ann-text-field-group">
-                            <label class="block text-xs font-bold text-navy-800 mb-1">Kandungan Teks Pengumuman</label>
-                            <textarea id="ann-text-input" rows="3" placeholder="Taip makluman penting kepada semua pegawai dan AKP sektor di sini..."
-                                      class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-navy-900"></textarea>
-                        </div>
-
-                        <div id="ann-image-field-group" class="space-y-2">
-                            <label class="block text-xs font-bold text-navy-800">Muat Naik Gambar Poster / Infografik atau Masukkan Pautan URL</label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="file" id="ann-image-file" accept="image/*" onchange="handleAnnouncementFileUpload(event)"
-                                       class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
-                                <input type="text" id="ann-image-url" placeholder="Atau tampal URL gambar (https://...)"
-                                       class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-navy-900">
-                            </div>
-                            <div id="ann-image-preview-box" class="hidden pt-2">
-                                <img id="ann-image-preview" src="" alt="Pratonton Gambar" class="max-h-44 rounded-xl border border-slate-300 object-contain bg-white p-1">
-                            </div>
-                        </div>
-
-                        <div class="flex justify-end pt-2">
-                            <button onclick="saveAnnouncementSettings()"
-                                    class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Simpan Slot Pengumuman</span>
-                            </button>
+                        <div id="announcement-slots-list" class="grid grid-cols-1 gap-3">
+                            <!-- Dijana oleh JS bersama borang dropdown kemaskini di bawah kotak yang dipilih -->
                         </div>
                     </div>
                 </div>
@@ -1256,7 +1167,7 @@
         let menuTabs = [...DEFAULT_TABS];
         let appSettings = { ...DEFAULT_SETTINGS };
         let announcementSlots = createDefaultAnnouncementSlots();
-        let activeEditingSlotIndex = 0; // 0..4
+        let activeEditingSlotIndex = null; // null = tertutup, 0..4 = slot sedang dibuka dropdown edit
         let customFormOptions = {
             hybridItems: [], // array of string
             cutiItems: []    // array of { group, label }
@@ -1745,7 +1656,9 @@
 
             // 1. CUTI
             if (isCutiRecord(rec)) {
-                const timeStr = (rec.timeStart || rec.timeEnd) ? `${rec.timeStart || ''} - ${rec.timeEnd || ''}` : '';
+                const timeStr = (rec.timeStart && rec.timeEnd)
+                    ? `${rec.timeStart} - ${rec.timeEnd}`
+                    : (rec.timeStart || rec.timeEnd || '');
                 return `
                     <div class="space-y-1">
                         <p class="font-bold text-navy-900 text-xs sm:text-sm">${rec.reason || '-'}</p>
@@ -2102,8 +2015,8 @@
                         const reasonSelect = document.getElementById('form-reason');
                         const optionExists = Array.from(reasonSelect.options).some(opt => opt.value === existing.reason);
                         if (optionExists) reasonSelect.value = existing.reason;
-                        document.getElementById('cuti-time-start').value = existing.timeStart || '08:00';
-                        document.getElementById('cuti-time-end').value = existing.timeEnd || '17:00';
+                        document.getElementById('cuti-time-start').value = existing.timeStart || '';
+                        document.getElementById('cuti-time-end').value = existing.timeEnd || '';
                         document.getElementById('cuti-notes').value = existing.notes || '';
                     }
 
@@ -2140,8 +2053,8 @@
             document.getElementById('personal-location').value = '';
             document.getElementById('personal-notes').value = '';
 
-            document.getElementById('cuti-time-start').value = '08:00';
-            document.getElementById('cuti-time-end').value = '17:00';
+            document.getElementById('cuti-time-start').value = '';
+            document.getElementById('cuti-time-end').value = '';
             document.getElementById('cuti-notes').value = '';
         }
 
@@ -2341,8 +2254,8 @@
             renderAdminStaffList();
             renderAdminCustomOptionsList();
             renderAdminTabsList();
+            activeEditingSlotIndex = null;
             renderAnnouncementSlotsList();
-            selectAnnouncementSlotForEdit(activeEditingSlotIndex);
 
             document.getElementById('setting-title').value = appSettings.appTitle;
             document.getElementById('setting-subtitle').value = appSettings.appSubtitle;
@@ -2486,8 +2399,13 @@
 
         function formatAdminRecordDetails(rec) {
             if (isCutiRecord(rec)) {
-                const t = `${rec.timeStart || ''} - ${rec.timeEnd || ''}`;
-                return `Masa: ${t}${rec.notes ? ` • Catatan: ${rec.notes}` : ''}`;
+                const t = (rec.timeStart && rec.timeEnd)
+                    ? `${rec.timeStart} - ${rec.timeEnd}`
+                    : (rec.timeStart || rec.timeEnd || '');
+                const parts = [];
+                if (t) parts.push(`Masa: ${t}`);
+                if (rec.notes) parts.push(`Catatan: ${rec.notes}`);
+                return parts.join(' • ');
             }
             if (isPersonalOutRecord(rec)) {
                 const t = `${rec.timeStart || ''} - ${rec.timeEnd || ''}`;
@@ -2614,9 +2532,9 @@
                                 <th style="border:1px solid #0a192f; padding:7px; width:36px;">Bil.</th>
                                 <th style="border:1px solid #0a192f; padding:7px; width:85px;">Tarikh</th>
                                 <th style="border:1px solid #0a192f; padding:7px;">Nama Staf & Jawatan</th>
-                                <th style="border:1px solid #0a192f; padding:7px; width:130px;">Kategori</th>
+                                <th style="border:1px solid #0a192f; padding:7px; width:135px;">Kategori</th>
                                 <th style="border:1px solid #0a192f; padding:7px;">Perkara / Jenis Cuti</th>
-                                <th style="border:1px solid #0a192f; padding:7px;">Butiran, Masa & Catatan</th>
+                                <th style="border:1px solid #0a192f; padding:7px;">Butiran & Masa</th>
                             </tr>
                         </thead>
                         <tbody>${rowsHtml}</tbody>
@@ -2631,7 +2549,7 @@
             }, 250);
         };
 
-        // --- Bahagian Pengumuman Admin (5 Slot) ---
+        // --- Bahagian Pengumuman Admin (5 Slot dengan Dropdown Edit di Bawah Kotak) ---
         function renderAnnouncementSlotsList() {
             const container = document.getElementById('announcement-slots-list');
             if (!container) return;
@@ -2639,58 +2557,124 @@
             container.innerHTML = announcementSlots.map((slotObj, idx) => {
                 const isEditing = idx === activeEditingSlotIndex;
                 const hasContent = Boolean(slotObj.text || slotObj.imageUrl);
-                return `
-                    <div class="p-3 rounded-xl border ${slotObj.active ? 'bg-amber-50 border-amber-400' : (isEditing ? 'bg-navy-50 border-navy-400' : 'bg-slate-50 border-slate-200')} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-navy-900 text-white">SLOT #${idx + 1}</span>
-                                ${slotObj.active
-                                    ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-600 text-white"><i class="fa-solid fa-circle-check mr-1"></i>AKTIF DI PAPARAN</span>'
-                                    : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-600">Tidak Aktif</span>'}
+                const mode = slotObj.mode || 'TEXT_AND_IMAGE';
+                const showTextField = mode !== 'IMAGE_ONLY';
+                const showImgField = mode !== 'TEXT_ONLY';
+
+                const dropdownEditorHTML = isEditing ? `
+                    <div class="mt-3 pt-3.5 border-t border-amber-300 bg-amber-50/80 rounded-xl p-3.5 sm:p-4 space-y-3.5 modal-panel">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs sm:text-sm font-extrabold text-navy-900">Kemaskini Slot Pengumuman #${idx + 1}</h4>
+                                <p class="text-[11px] text-slate-600">Pengumuman aktif akan pop-up serta-merta apabila aplikasi dibuka dan melekat di atas tarikh.</p>
                             </div>
-                            <p class="font-bold text-xs sm:text-sm text-navy-900 mt-1 truncate">${slotObj.title || `Pengumuman #${idx + 1}`}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${hasContent ? (slotObj.text || '[Paparan Gambar Sahaja]') : 'Slot kosong - belum diisi'}</p>
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-amber-300 shadow-2xs">
+                                <input type="checkbox" id="ann-active-toggle" ${slotObj.active ? 'checked' : ''} class="w-4 h-4 accent-navy-900 rounded">
+                                <span class="text-xs font-extrabold text-navy-900">Aktifkan Di Paparan Hadapan</span>
+                            </label>
                         </div>
 
-                        <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <button type="button" onclick="activateAnnouncementSlot(${idx})"
-                                    class="px-2.5 py-1.5 rounded-lg ${slotObj.active ? 'bg-emerald-700 text-white' : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300'} font-bold text-xs transition cursor-pointer">
-                                ${slotObj.active ? 'Sedang Aktif' : 'Aktifkan'}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 mb-1">Mod Paparan Pengumuman</label>
+                                <select id="ann-mode-select" onchange="toggleAnnouncementInputs()"
+                                        class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-navy-900">
+                                    <option value="TEXT_AND_IMAGE" ${mode === 'TEXT_AND_IMAGE' ? 'selected' : ''}>Teks dan Gambar</option>
+                                    <option value="TEXT_ONLY" ${mode === 'TEXT_ONLY' ? 'selected' : ''}>Teks Sahaja</option>
+                                    <option value="IMAGE_ONLY" ${mode === 'IMAGE_ONLY' ? 'selected' : ''}>Gambar Sahaja</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 mb-1">Tajuk Pengumuman</label>
+                                <input type="text" id="ann-title-input" value="${(slotObj.title || '').replace(/"/g, '&quot;')}" placeholder="Contoh: Perhimpunan Bulanan & Taklimat Sektor"
+                                       class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-navy-900">
+                            </div>
+                        </div>
+
+                        <div id="ann-text-field-group" class="${showTextField ? '' : 'hidden'}">
+                            <label class="block text-xs font-bold text-navy-800 mb-1">Kandungan Teks Pengumuman</label>
+                            <textarea id="ann-text-input" rows="3" placeholder="Taip makluman penting kepada semua pegawai dan AKP sektor di sini..."
+                                      class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm text-navy-900">${slotObj.text || ''}</textarea>
+                        </div>
+
+                        <div id="ann-image-field-group" class="${showImgField ? '' : 'hidden'} space-y-2">
+                            <label class="block text-xs font-bold text-navy-800">Muat Naik Gambar Poster / Infografik atau Masukkan Pautan URL</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="file" id="ann-image-file" accept="image/*" onchange="handleAnnouncementFileUpload(event)"
+                                       class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
+                                <input type="text" id="ann-image-url" value="${(slotObj.imageUrl || '').replace(/"/g, '&quot;')}" placeholder="Atau tampal URL gambar (https://...)"
+                                       class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-navy-900">
+                            </div>
+                            <div id="ann-image-preview-box" class="${slotObj.imageUrl ? '' : 'hidden'} pt-2">
+                                <img id="ann-image-preview" src="${slotObj.imageUrl || ''}" alt="Pratonton Gambar" class="max-h-44 rounded-xl border border-slate-300 object-contain bg-white p-1">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-2 pt-1">
+                            <button type="button" onclick="closeAnnouncementSlotDropdown()"
+                                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition cursor-pointer">
+                                Tutup
                             </button>
-                            <button type="button" onclick="selectAnnouncementSlotForEdit(${idx})"
-                                    class="px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition cursor-pointer">
-                                <i class="fa-solid fa-pen mr-1"></i>Edit
+                            <button type="button" onclick="saveAnnouncementSettings()"
+                                    class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Simpan Slot Pengumuman</span>
                             </button>
                         </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="p-3.5 rounded-xl border transition-all ${slotObj.active ? 'bg-amber-50/60 border-amber-400 shadow-xs' : (isEditing ? 'bg-navy-50/60 border-navy-400 shadow-xs' : 'bg-slate-50 border-slate-200')}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-navy-900 text-white">SLOT #${idx + 1}</span>
+                                    ${slotObj.active
+                                        ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-600 text-white"><i class="fa-solid fa-circle-check mr-1"></i>AKTIF DI PAPARAN</span>'
+                                        : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-600">Tidak Aktif</span>'}
+                                </div>
+                                <p class="font-bold text-xs sm:text-sm text-navy-900 mt-1 truncate">${slotObj.title || `Pengumuman #${idx + 1}`}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${hasContent ? (slotObj.text || '[Paparan Gambar Sahaja]') : 'Slot kosong - belum diisi'}</p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" onclick="activateAnnouncementSlot(${idx})"
+                                        class="px-2.5 py-1.5 rounded-lg ${slotObj.active ? 'bg-emerald-700 text-white' : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300'} font-bold text-xs transition cursor-pointer">
+                                    ${slotObj.active ? 'Sedang Aktif' : 'Aktifkan'}
+                                </button>
+                                <button type="button" onclick="selectAnnouncementSlotForEdit(${idx})"
+                                        class="px-3 py-1.5 rounded-lg ${isEditing ? 'bg-amber-600 text-white' : 'bg-navy-900 hover:bg-navy-800 text-white'} font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid ${isEditing ? 'fa-chevron-up' : 'fa-pen'}"></i>
+                                    <span>${isEditing ? 'Tutup Edit' : 'Edit'}</span>
+                                </button>
+                            </div>
+                        </div>
+                        ${dropdownEditorHTML}
                     </div>
                 `;
             }).join('');
         }
 
-        window.selectAnnouncementSlotForEdit = (idx) => {
-            activeEditingSlotIndex = idx;
-            const slotObj = announcementSlots[idx] || announcementSlots[0];
-            document.getElementById('ann-editor-heading').textContent = `Kemaskini Slot Pengumuman #${idx + 1}`;
-            document.getElementById('ann-active-toggle').checked = Boolean(slotObj.active);
-            document.getElementById('ann-mode-select').value = slotObj.mode || 'TEXT_AND_IMAGE';
-            document.getElementById('ann-title-input').value = slotObj.title || '';
-            document.getElementById('ann-text-input').value = slotObj.text || '';
-            document.getElementById('ann-image-url').value = slotObj.imageUrl || '';
+        window.closeAnnouncementSlotDropdown = () => {
+            activeEditingSlotIndex = null;
+            renderAnnouncementSlotsList();
+        };
 
-            if (slotObj.imageUrl) {
-                document.getElementById('ann-image-preview').src = slotObj.imageUrl;
-                document.getElementById('ann-image-preview-box').classList.remove('hidden');
+        window.selectAnnouncementSlotForEdit = (idx) => {
+            if (activeEditingSlotIndex === idx) {
+                activeEditingSlotIndex = null;
             } else {
-                document.getElementById('ann-image-preview-box').classList.add('hidden');
+                activeEditingSlotIndex = idx;
             }
-            toggleAnnouncementInputs();
             renderAnnouncementSlotsList();
         };
 
         window.activateAnnouncementSlot = async (idx) => {
             const target = announcementSlots[idx];
             if (!target || (!target.text && !target.imageUrl)) {
-                selectAnnouncementSlotForEdit(idx);
+                activeEditingSlotIndex = idx;
+                renderAnnouncementSlotsList();
                 showToast(`Sila isi kandungan Slot #${idx + 1} terlebih dahulu sebelum mengaktifkannya.`, "info");
                 return;
             }
@@ -2701,7 +2685,7 @@
                 updatedAt: i === idx ? nowIso : s.updatedAt
             }));
             await persistAllAnnouncementSlots(nowIso);
-            selectAnnouncementSlotForEdit(idx);
+            renderAnnouncementSlotsList();
             showToast(`Pengumuman Slot #${idx + 1} kini aktif di paparan hadapan!`);
         };
 
@@ -2709,7 +2693,7 @@
             const nowIso = new Date().toISOString();
             announcementSlots = announcementSlots.map(s => ({ ...s, active: false }));
             await persistAllAnnouncementSlots(nowIso);
-            selectAnnouncementSlotForEdit(activeEditingSlotIndex);
+            renderAnnouncementSlotsList();
             showToast("Semua paparan pengumuman telah dinyahaktifkan.", "info");
         };
 
@@ -2813,34 +2797,36 @@
         }
 
         window.saveAnnouncementSettings = async () => {
+            if (activeEditingSlotIndex === null || activeEditingSlotIndex === undefined) return;
             const imageUrlVal = document.getElementById('ann-image-url').value.trim();
             if (imageUrlVal.length > 850000) {
                 showToast("Saiz gambar terlalu besar. Sila pilih gambar yang lebih kecil atau guna pautan URL.", "error");
                 return;
             }
 
+            const slotIdx = activeEditingSlotIndex;
             const makeActive = document.getElementById('ann-active-toggle').checked;
             const nowIso = new Date().toISOString();
 
             const updatedSlot = {
-                slot: activeEditingSlotIndex + 1,
+                slot: slotIdx + 1,
                 active: makeActive,
                 mode: document.getElementById('ann-mode-select').value,
-                title: document.getElementById('ann-title-input').value.trim() || `PENGUMUMAN SEKTOR #${activeEditingSlotIndex + 1}`,
+                title: document.getElementById('ann-title-input').value.trim() || `PENGUMUMAN SEKTOR #${slotIdx + 1}`,
                 text: document.getElementById('ann-text-input').value.trim(),
                 imageUrl: imageUrlVal,
                 updatedAt: nowIso
             };
 
             announcementSlots = announcementSlots.map((s, idx) => {
-                if (idx === activeEditingSlotIndex) return updatedSlot;
+                if (idx === slotIdx) return updatedSlot;
                 return makeActive ? { ...s, active: false } : s;
             });
 
             try {
                 await persistAllAnnouncementSlots(nowIso);
                 renderAnnouncementSlotsList();
-                showToast(`Slot Pengumuman #${activeEditingSlotIndex + 1} berjaya disimpan!`);
+                showToast(`Slot Pengumuman #${slotIdx + 1} berjaya disimpan!`);
             } catch (err) {
                 console.error("Ralat simpan pengumuman:", err);
                 showToast("Gagal menyiarkan pengumuman. Semak sambungan internet / Firebase.", "error");
