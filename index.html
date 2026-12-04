@@ -263,7 +263,7 @@
             <div class="flex items-center gap-2">
                 <span class="w-2 h-6 bg-navy-900 rounded-full"></span>
                 <h2 id="active-view-heading" class="text-sm sm:text-base font-extrabold text-navy-900 uppercase tracking-wide">
-                    Senarai: BEKERJA HIBRID
+                    Senarai: TIADA DI PEJABAT (URUSAN RASMI LUAR)
                 </h2>
             </div>
             <span id="active-view-count-badge" class="text-xs font-bold bg-navy-900 text-white px-3 py-1 rounded-full">
@@ -280,7 +280,7 @@
                             <th class="py-3.5 px-4 font-bold w-14 text-center">Bil.</th>
                             <th class="py-3.5 px-4 font-bold">Nama & Jawatan</th>
                             <th class="py-3.5 px-4 font-bold w-32 text-center">Kategori</th>
-                            <th class="py-3.5 px-4 font-bold w-56">Status</th>
+                            <th class="py-3.5 px-4 font-bold w-60">Status</th>
                             <th class="py-3.5 px-4 font-bold">Sebab</th>
                         </tr>
                     </thead>
@@ -361,7 +361,7 @@
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5">
                     <i class="fa-solid fa-circle-info text-emerald-600 mt-0.5"></i>
                     <p class="text-xs text-emerald-900 leading-relaxed">
-                        <strong>Nota:</strong> Staf yang bertugas di pejabat <strong>tidak perlu</strong> mengisi borang ini (automatik direkodkan sebagai <strong>PEJABAT</strong>). Isi borang ini hanya jika <strong>Bekerja Hibrid</strong>, <strong>Tiada Di Pejabat (Urusan Peribadi)</strong>, atau <strong>Cuti</strong>.
+                        <strong>Nota:</strong> Staf yang bertugas di pejabat <strong>tidak perlu</strong> mengisi borang ini (automatik direkodkan sebagai <strong>PEJABAT</strong>). Isi borang ini hanya jika <strong>Tiada Di Pejabat (Urusan Rasmi Luar)</strong>, <strong>Tiada Di Pejabat (Urusan Peribadi)</strong>, atau <strong>Cuti</strong>.
                     </p>
                 </div>
 
@@ -410,10 +410,10 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Kategori Keberadaan *</label>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <label class="cursor-pointer">
-                            <input type="radio" name="mainCategory" value="BEKERJA HIBRID" checked onchange="onMainCategoryChange()" class="peer sr-only">
+                            <input type="radio" name="mainCategory" value="TIADA DI PEJABAT" checked onchange="onMainCategoryChange()" class="peer sr-only">
                             <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white text-navy-900 text-center transition h-full flex flex-col justify-center">
                                 <i class="fa-solid fa-briefcase text-sm mb-1 block"></i>
-                                <span class="text-[11px] font-extrabold block leading-tight">BEKERJA HIBRID</span>
+                                <span class="text-[11px] font-extrabold block leading-tight">TIADA DI PEJABAT</span>
                                 <span class="text-[9px] opacity-80 block mt-0.5">Urusan Rasmi Luar</span>
                             </div>
                         </label>
@@ -435,7 +435,7 @@
                     </div>
                 </div>
 
-                <!-- Pilihan Alasan Terperinci (Untuk Bekerja Hibrid & Cuti) -->
+                <!-- Pilihan Alasan Terperinci (Untuk Tiada Di Pejabat Urusan Rasmi Luar & Cuti) -->
                 <div id="reason-dropdown-wrapper">
                     <label id="form-reason-label" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Kategori Urusan *</label>
                     <select id="form-reason" required onchange="onReasonDropdownChange()"
@@ -451,7 +451,7 @@
                            class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
                 </div>
 
-                <!-- PECAHAN BORANG 1: BEKERJA HIBRID -->
+                <!-- PECAHAN BORANG 1: TIADA DI PEJABAT (URUSAN RASMI LUAR) -->
                 <div id="hybrid-work-fields" class="space-y-3.5">
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
@@ -475,7 +475,7 @@
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Lokasi *</label>
                         <input type="text" id="hybrid-location"
-                               placeholder="Contoh: Bilik Mesyuarat Utama BPKhas / Putrajaya / Hotel"
+                               placeholder="Contoh: Bilik Mesyuarat Utama BPKhas / Putrajaya / Hotel / Kediaman (BDR)"
                                class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
                     </div>
 
@@ -758,7 +758,7 @@
                                         class="w-full bg-white border border-navy-200 rounded-xl px-3 py-2 text-xs font-bold text-navy-900">
                                     <option value="ALL">Semua Jenis</option>
                                     <option value="ONLY_CUTI">Semua Jenis Cuti Sahaja</option>
-                                    <option value="ONLY_HIBRID">Bekerja Hibrid Sahaja</option>
+                                    <option value="ONLY_HIBRID">Tiada Di Pejabat (Rasmi Luar) Sahaja</option>
                                     <option value="ONLY_PERIBADI">Tiada Di Pejabat (Peribadi) Sahaja</option>
                                 </select>
                             </div>
@@ -792,7 +792,6 @@
 
                 <!-- TAB 2: PENGURUSAN PENGUMUMAN (MAKSIMUM 5 PENGUMUMAN DENGAN DROPDOWN EDIT DI BAWAH KOTAK) -->
                 <div id="admin-tab-announcement" class="hidden space-y-5">
-                    <!-- Senarai 5 Slot Pengumuman & Dropdown Kemaskini -->
                     <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
@@ -806,9 +805,7 @@
                                 <i class="fa-solid fa-eye-slash mr-1"></i> Nyahaktif Semua Paparan
                             </button>
                         </div>
-                        <div id="announcement-slots-list" class="grid grid-cols-1 gap-3">
-                            <!-- Dijana oleh JS bersama borang dropdown kemaskini di bawah kotak yang dipilih -->
-                        </div>
+                        <div id="announcement-slots-list" class="grid grid-cols-1 gap-3"></div>
                     </div>
                 </div>
 
@@ -854,11 +851,11 @@
                 <!-- TAB 4: TAMBAH PERKARA / URUSAN & JENIS CUTI DALAM BORANG -->
                 <div id="admin-tab-options" class="hidden space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Tambah Perkara / Urusan Bekerja Hibrid -->
+                        <!-- Tambah Perkara / Urusan Tiada Di Pejabat (Urusan Rasmi Luar) -->
                         <form onsubmit="handleAddCustomOption(event, 'HIBRID')" class="bg-navy-50 border border-navy-200 rounded-2xl p-4 space-y-3">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 flex items-center gap-2">
                                 <i class="fa-solid fa-briefcase text-navy-700"></i>
-                                Tambah Perkara / Urusan (Bekerja Hibrid)
+                                Tambah Perkara / Urusan (Tiada Di Pejabat)
                             </h4>
                             <div>
                                 <label class="block text-[11px] font-bold text-navy-800 mb-1">Nama Perkara / Urusan Baharu *</label>
@@ -1112,6 +1109,7 @@
         ];
 
         const BASE_HYBRID_ITEMS = [
+            'Hari Bekerja Hibrid',
             'Mesyuarat',
             'Kursus/Latihan',
             'Bengkel / Seminar',
@@ -1157,10 +1155,10 @@
             }
         ];
 
-        // 5 Tab Utama dalam 1 Baris (Paparan utama: BEKERJA HIBRID)
+        // 5 Tab Utama dalam 1 Baris (Paparan utama: TIADA DI PEJABAT - Urusan Rasmi Luar)
         const DEFAULT_TABS = [
-            { id: 'TAB_HIBRID', label: 'BEKERJA HIBRID', type: 'BUILTIN_HIBRID', icon: 'fa-briefcase', color: 'blue', locked: true },
-            { id: 'TAB_PERIBADI', label: 'TIADA DI PEJABAT (PERIBADI)', type: 'BUILTIN_PERIBADI', icon: 'fa-user-clock', color: 'purple', locked: true },
+            { id: 'TAB_HIBRID', label: 'TIADA DI PEJABAT', sublabel: 'Urusan Rasmi Luar', type: 'BUILTIN_HIBRID', icon: 'fa-briefcase', color: 'blue', locked: true },
+            { id: 'TAB_PERIBADI', label: 'TIADA DI PEJABAT', sublabel: 'Urusan Peribadi', type: 'BUILTIN_PERIBADI', icon: 'fa-user-clock', color: 'purple', locked: true },
             { id: 'TAB_CUTI', label: 'CUTI', type: 'BUILTIN_CUTI', icon: 'fa-umbrella-beach', color: 'amber', locked: true },
             { id: 'TAB_PRESENT', label: 'HADIR', type: 'BUILTIN_PRESENT', icon: 'fa-building-circle-check', color: 'emerald', locked: true },
             { id: 'TAB_ALL', label: 'SEMUA STAF', type: 'BUILTIN_ALL', icon: 'fa-users', color: 'navy', locked: true }
@@ -1202,14 +1200,14 @@
         let menuTabs = [...DEFAULT_TABS];
         let appSettings = { ...DEFAULT_SETTINGS };
         let announcementSlots = createDefaultAnnouncementSlots();
-        let activeEditingSlotIndex = null; // null = tertutup, 0..4 = slot sedang dibuka dropdown edit
+        let activeEditingSlotIndex = null;
         let customFormOptions = {
-            hybridItems: [], // array of string
-            cutiItems: []    // array of { group, label }
+            hybridItems: [],
+            cutiItems: []
         };
 
-        let dailyAttendance = {};      // { staffId: recordObj } bagi tarikh dipilih
-        let yearlyRecordsCache = [];   // Semua rekod bagi tahun dipilih
+        let dailyAttendance = {};
+        let yearlyRecordsCache = [];
         let selectedDate = getTodayISO();
         let activeTabId = 'TAB_HIBRID';
         let lastSeenAnnouncementVersion = null;
@@ -1250,9 +1248,9 @@
             });
 
             return {
-                'BEKERJA HIBRID': [
+                'TIADA DI PEJABAT': [
                     {
-                        group: 'Kategori Bekerja Hibrid / Urusan Rasmi',
+                        group: 'Kategori Tiada Di Pejabat (Urusan Rasmi Luar)',
                         items: hybridList
                     }
                 ],
@@ -1616,8 +1614,8 @@
         // ---------------------------------------------------------------------
         // 5. PENJANAAN TAB MENU (5 TAB SEBARIS SEJAJAR TENGAH + TAB TAMBAHAN)
         // ---------------------------------------------------------------------
-        function isHybridRecord(rec) {
-            return rec && (rec.mainCategory === 'BEKERJA HIBRID' || rec.mainCategory === 'TIADA DI PEJABAT');
+        function isOfficialOutRecord(rec) {
+            return rec && (rec.mainCategory === 'TIADA DI PEJABAT' || rec.mainCategory === 'BEKERJA HIBRID');
         }
 
         function isPersonalOutRecord(rec) {
@@ -1633,7 +1631,7 @@
                 const rec = dailyAttendance[staff.id];
                 if (tabObj.type === 'BUILTIN_ALL') return true;
                 if (tabObj.type === 'BUILTIN_PRESENT') return !rec;
-                if (tabObj.type === 'BUILTIN_HIBRID' || tabObj.type === 'BUILTIN_OUT') return isHybridRecord(rec);
+                if (tabObj.type === 'BUILTIN_HIBRID' || tabObj.type === 'BUILTIN_OUT') return isOfficialOutRecord(rec);
                 if (tabObj.type === 'BUILTIN_PERIBADI') return isPersonalOutRecord(rec);
                 if (tabObj.type === 'BUILTIN_CUTI' || tabObj.type === 'BUILTIN_ABSENT') return isCutiRecord(rec);
                 if (tabObj.type === 'CUSTOM_KEYWORD') {
@@ -1665,12 +1663,18 @@
                 const count = getStaffForTab(tab).length;
                 const isSelected = activeTabId === tab.id;
                 const theme = colorStyles[tab.color] || colorStyles.navy;
+                const subLabelHtml = tab.sublabel
+                    ? `<span class="block text-[9px] font-medium opacity-80 leading-tight truncate">${tab.sublabel}</span>`
+                    : '';
                 return `
                     <button onclick="selectMenuTab('${tab.id}')"
-                            class="${isSelected ? theme.active : theme.idle} border rounded-xl px-2.5 py-2.5 transition-all flex items-center justify-between gap-1.5 text-left cursor-pointer active:scale-95">
+                            class="${isSelected ? theme.active : theme.idle} border rounded-xl px-2.5 py-2 transition-all flex items-center justify-between gap-1.5 text-left cursor-pointer active:scale-95">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <i class="fa-solid ${tab.icon || 'fa-folder'} text-xs opacity-85 flex-shrink-0"></i>
-                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-tight leading-tight line-clamp-2">${tab.label}</span>
+                            <div class="min-w-0">
+                                <span class="text-[10px] sm:text-[11px] font-extrabold tracking-tight leading-tight block truncate">${tab.label}</span>
+                                ${subLabelHtml}
+                            </div>
                         </div>
                         <span class="${isSelected ? theme.badgeActive : theme.badgeIdle} text-xs font-extrabold px-2 py-0.5 rounded-full flex-shrink-0">
                             ${count}
@@ -1697,18 +1701,20 @@
                     </span>
                 `;
             }
-            if (isHybridRecord(rec)) {
+            if (isOfficialOutRecord(rec)) {
                 return `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-blue-50 text-blue-800 border-blue-200">
-                        <i class="fa-solid fa-briefcase text-xs"></i> BEKERJA HIBRID
-                    </span>
+                    <div class="inline-flex flex-col items-start px-2.5 py-1 rounded-xl text-xs font-bold border bg-blue-50 text-blue-900 border-blue-200">
+                        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-xs text-blue-700"></i> TIADA DI PEJABAT</span>
+                        <span class="text-[10px] font-medium text-blue-700 pl-4">Urusan Rasmi Luar</span>
+                    </div>
                 `;
             }
             if (isPersonalOutRecord(rec)) {
                 return `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border bg-purple-50 text-purple-800 border-purple-200">
-                        <i class="fa-solid fa-user-clock text-xs"></i> TIADA DI PEJABAT (PERIBADI)
-                    </span>
+                    <div class="inline-flex flex-col items-start px-2.5 py-1 rounded-xl text-xs font-bold border bg-purple-50 text-purple-900 border-purple-200">
+                        <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-user-clock text-xs text-purple-700"></i> TIADA DI PEJABAT</span>
+                        <span class="text-[10px] font-medium text-purple-700 pl-4">Urusan Peribadi</span>
+                    </div>
                 `;
             }
             return `
@@ -1754,7 +1760,7 @@
                 `;
             }
 
-            // 3. BEKERJA HIBRID (Masa: Sepanjang Hari jika kosong, Lokasi, Perkara, Catatan)
+            // 3. TIADA DI PEJABAT (URUSAN RASMI LUAR)
             const timeDisplay = (rec.timeStart || rec.timeEnd)
                 ? `${rec.timeStart || ''} - ${rec.timeEnd || ''}`
                 : 'Sepanjang Hari';
@@ -1785,7 +1791,8 @@
             const catFilter = document.getElementById('filter-category-select').value;
 
             const currentTab = menuTabs.find(t => t.id === activeTabId) || menuTabs[0];
-            document.getElementById('active-view-heading').textContent = `Senarai: ${currentTab.label}`;
+            const headingTitle = currentTab.sublabel ? `${currentTab.label} (${currentTab.sublabel})` : currentTab.label;
+            document.getElementById('active-view-heading').textContent = `Senarai: ${headingTitle}`;
 
             const tabBaseStaff = getStaffForTab(currentTab);
             const filteredStaff = tabBaseStaff.filter(staff => {
@@ -1807,7 +1814,7 @@
                 emptyState.classList.remove('hidden');
                 const emptyTextEl = document.getElementById('desktop-empty-text');
                 if (currentTab.id === 'TAB_HIBRID') {
-                    emptyTextEl.textContent = 'Tiada staf yang bekerja hibrid pada tarikh ini.';
+                    emptyTextEl.textContent = 'Tiada staf yang tiada di pejabat (urusan rasmi luar) pada tarikh ini.';
                 } else if (currentTab.id === 'TAB_PERIBADI') {
                     emptyTextEl.textContent = 'Tiada staf yang tiada di pejabat (urusan peribadi) pada tarikh ini.';
                 } else if (currentTab.id === 'TAB_CUTI') {
@@ -1957,7 +1964,6 @@
             const personalFields = document.getElementById('personal-out-fields');
             const cutiFields = document.getElementById('cuti-fields');
 
-            // Reset required attributes
             reasonSelect.required = false;
             document.getElementById('hybrid-location').required = false;
             document.getElementById('hybrid-perkara').required = false;
@@ -1974,11 +1980,11 @@
 
             const combinedGroups = getCombinedReasonGroups();
 
-            if (selectedCat === 'BEKERJA HIBRID') {
+            if (selectedCat === 'TIADA DI PEJABAT') {
                 reasonDropdownWrapper.classList.remove('hidden');
                 reasonLabel.textContent = 'Kategori Urusan *';
                 reasonSelect.required = true;
-                const groups = combinedGroups['BEKERJA HIBRID'] || [];
+                const groups = combinedGroups['TIADA DI PEJABAT'] || [];
                 reasonSelect.innerHTML = groups.map(g => `
                     <optgroup label="${g.group}">
                         ${g.items.map(item => `<option value="${item}">${item}</option>`).join('')}
@@ -2013,7 +2019,7 @@
 
         window.onReasonDropdownChange = () => {
             const selectedCat = document.querySelector('input[name="mainCategory"]:checked').value;
-            if (selectedCat !== 'BEKERJA HIBRID') return;
+            if (selectedCat !== 'TIADA DI PEJABAT') return;
             const val = document.getElementById('form-reason').value;
             const customWrapper = document.getElementById('custom-reason-wrapper');
             const customInput = document.getElementById('form-custom-reason');
@@ -2051,14 +2057,14 @@
                     saveLabel.textContent = 'Kemaskini Rekod';
 
                     let normalizedCat = existing.mainCategory;
-                    if (normalizedCat === 'TIADA DI PEJABAT') normalizedCat = 'BEKERJA HIBRID';
+                    if (normalizedCat === 'BEKERJA HIBRID') normalizedCat = 'TIADA DI PEJABAT';
                     if (normalizedCat === 'TIDAK HADIR') normalizedCat = 'CUTI';
 
                     const radio = document.querySelector(`input[name="mainCategory"][value="${normalizedCat}"]`);
                     if (radio) radio.checked = true;
                     onMainCategoryChange();
 
-                    if (normalizedCat === 'BEKERJA HIBRID') {
+                    if (normalizedCat === 'TIADA DI PEJABAT') {
                         const reasonSelect = document.getElementById('form-reason');
                         const optionExists = Array.from(reasonSelect.options).some(opt => opt.value === existing.reason);
                         if (optionExists) {
@@ -2107,7 +2113,7 @@
         };
 
         function resetRecordFormDefaults() {
-            document.querySelector('input[name="mainCategory"][value="BEKERJA HIBRID"]').checked = true;
+            document.querySelector('input[name="mainCategory"][value="TIADA DI PEJABAT"]').checked = true;
             onMainCategoryChange();
             document.getElementById('form-custom-reason').value = '';
             document.getElementById('hybrid-time-start').value = '';
@@ -2175,7 +2181,7 @@
             let timeStart = '';
             let timeEnd = '';
 
-            if (mainCategory === 'BEKERJA HIBRID') {
+            if (mainCategory === 'TIADA DI PEJABAT') {
                 reason = document.getElementById('form-reason').value;
                 if (reason === 'Tugas Rasmi Lain' || reason.includes('Nyatakan')) {
                     reason = document.getElementById('form-custom-reason').value.trim() || 'Tugas Rasmi Lain';
@@ -2391,13 +2397,13 @@
             const prevReason = reasonSelect.value || 'ALL';
             const combined = getCombinedReasonGroups();
             const allReasons = [
-                ...combined['BEKERJA HIBRID'].flatMap(g => g.items),
+                ...combined['TIADA DI PEJABAT'].flatMap(g => g.items),
                 ...combined['CUTI'].flatMap(g => g.items)
             ];
             reasonSelect.innerHTML = `
                 <option value="ALL">Semua Jenis</option>
                 <option value="ONLY_CUTI">Semua Jenis Cuti Sahaja</option>
-                <option value="ONLY_HIBRID">Bekerja Hibrid Sahaja</option>
+                <option value="ONLY_HIBRID">Tiada Di Pejabat (Rasmi Luar) Sahaja</option>
                 <option value="ONLY_PERIBADI">Tiada Di Pejabat (Peribadi) Sahaja</option>
                 <optgroup label="Perkara / Jenis Cuti Khusus">
                     ${allReasons.map(r => `<option value="${r}" ${r === prevReason ? 'selected' : ''}>${r}</option>`).join('')}
@@ -2458,7 +2464,7 @@
                     if (!isMonthly && effectiveMonth !== 'ALL' && rMonth !== effectiveMonth) return false;
                     if (targetStaff !== 'ALL' && rec.staffId !== targetStaff) return false;
                     if (targetReason === 'ONLY_CUTI' && !isCutiRecord(rec)) return false;
-                    if (targetReason === 'ONLY_HIBRID' && !isHybridRecord(rec)) return false;
+                    if (targetReason === 'ONLY_HIBRID' && !isOfficialOutRecord(rec)) return false;
                     if (targetReason === 'ONLY_PERIBADI' && !isPersonalOutRecord(rec)) return false;
                     if (!['ALL', 'ONLY_CUTI', 'ONLY_HIBRID', 'ONLY_PERIBADI'].includes(targetReason) && rec.reason !== targetReason) return false;
                     return true;
@@ -2510,7 +2516,7 @@
             document.getElementById('admin-report-table-title').textContent = titleLabel;
             document.getElementById('admin-report-total-rows').textContent = `${records.length} Rekod`;
 
-            const totalHybrid = records.filter(r => isHybridRecord(r)).length;
+            const totalOfficialOut = records.filter(r => isOfficialOutRecord(r)).length;
             const totalPeribadi = records.filter(r => isPersonalOutRecord(r)).length;
             const totalCuti = records.filter(r => isCutiRecord(r)).length;
 
@@ -2520,8 +2526,8 @@
                     <p class="text-lg font-extrabold text-navy-900">${records.length}</p>
                 </div>
                 <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
-                    <p class="text-[10px] font-bold uppercase text-blue-700">Bekerja Hibrid</p>
-                    <p class="text-lg font-extrabold text-blue-900">${totalHybrid}</p>
+                    <p class="text-[10px] font-bold uppercase text-blue-700">Tiada Di Pejabat (Rasmi)</p>
+                    <p class="text-lg font-extrabold text-blue-900">${totalOfficialOut}</p>
                 </div>
                 <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
                     <p class="text-[10px] font-bold uppercase text-purple-700">Urusan Peribadi</p>
@@ -2540,8 +2546,8 @@
             }
 
             tbody.innerHTML = records.map((rec, i) => {
-                const displayCat = isHybridRecord(rec) ? 'BEKERJA HIBRID' : (isPersonalOutRecord(rec) ? 'TIADA DI PEJABAT (PERIBADI)' : 'CUTI');
-                const catColor = isHybridRecord(rec) ? 'text-blue-700' : (isPersonalOutRecord(rec) ? 'text-purple-700' : 'text-amber-700');
+                const displayCat = isOfficialOutRecord(rec) ? 'TIADA DI PEJABAT (RASMI LUAR)' : (isPersonalOutRecord(rec) ? 'TIADA DI PEJABAT (PERIBADI)' : 'CUTI');
+                const catColor = isOfficialOutRecord(rec) ? 'text-blue-700' : (isPersonalOutRecord(rec) ? 'text-purple-700' : 'text-amber-700');
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-2.5 px-3 text-center font-bold text-slate-500">${i + 1}</td>
@@ -2566,7 +2572,7 @@
             const rowsHtml = records.length === 0
                 ? `<tr><td colspan="6" style="padding:16px; text-align:center;">Tiada rekod ditemui untuk laporan ini.</td></tr>`
                 : records.map((rec, i) => {
-                    const displayCat = isHybridRecord(rec) ? 'BEKERJA HIBRID' : (isPersonalOutRecord(rec) ? 'TIADA DI PEJABAT (PERIBADI)' : 'CUTI');
+                    const displayCat = isOfficialOutRecord(rec) ? 'TIADA DI PEJABAT (RASMI LUAR)' : (isPersonalOutRecord(rec) ? 'TIADA DI PEJABAT (PERIBADI)' : 'CUTI');
                     return `
                         <tr>
                             <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${i + 1}</td>
@@ -2601,7 +2607,7 @@
                                 <th style="border:1px solid #0a192f; padding:7px; width:36px;">Bil.</th>
                                 <th style="border:1px solid #0a192f; padding:7px; width:85px;">Tarikh</th>
                                 <th style="border:1px solid #0a192f; padding:7px;">Nama Staf & Jawatan</th>
-                                <th style="border:1px solid #0a192f; padding:7px; width:135px;">Kategori</th>
+                                <th style="border:1px solid #0a192f; padding:7px; width:145px;">Kategori</th>
                                 <th style="border:1px solid #0a192f; padding:7px;">Perkara / Jenis Cuti</th>
                                 <th style="border:1px solid #0a192f; padding:7px;">Butiran & Masa</th>
                             </tr>
@@ -3063,7 +3069,7 @@
                 customFormOptions.hybridItems.push(val);
                 inp.value = '';
                 await persistCustomFormOptions();
-                showToast(`Perkara "${val}" ditambah ke borang Bekerja Hibrid.`);
+                showToast(`Perkara "${val}" ditambah ke borang Tiada Di Pejabat.`);
             } else {
                 const grp = document.getElementById('new-cuti-group-select').value;
                 const inp = document.getElementById('new-cuti-option-input');
@@ -3089,20 +3095,23 @@
         // --- Bahagian Urus Tab Menu Admin ---
         function renderAdminTabsList() {
             const container = document.getElementById('admin-tabs-list');
-            container.innerHTML = menuTabs.map((tab, idx) => `
-                <div class="p-3 flex items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-extrabold text-navy-900">${idx + 1}. ${tab.label}</span>
-                        <span class="text-[11px] text-slate-500 block">
-                            ${tab.locked ? 'Tab Teras Sistem (1 Baris Utama)' : `Tab Tambahan • Kata Kunci: "${tab.keyword}"`}
-                        </span>
+            container.innerHTML = menuTabs.map((tab, idx) => {
+                const tabTitle = tab.sublabel ? `${tab.label} (${tab.sublabel})` : tab.label;
+                return `
+                    <div class="p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold text-navy-900">${idx + 1}. ${tabTitle}</span>
+                            <span class="text-[11px] text-slate-500 block">
+                                ${tab.locked ? 'Tab Teras Sistem (1 Baris Utama)' : `Tab Tambahan • Kata Kunci: "${tab.keyword}"`}
+                            </span>
+                        </div>
+                        ${tab.locked
+                            ? '<span class="text-[10px] font-bold bg-slate-100 text-slate-500 px-2.5 py-1 rounded-lg">TERAS</span>'
+                            : `<button onclick="deleteCustomTab('${tab.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-bold border border-rose-200 transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Padam</button>`
+                        }
                     </div>
-                    ${tab.locked
-                        ? '<span class="text-[10px] font-bold bg-slate-100 text-slate-500 px-2.5 py-1 rounded-lg">TERAS</span>'
-                        : `<button onclick="deleteCustomTab('${tab.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-bold border border-rose-200 transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Padam</button>`
-                    }
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         window.handleAddMenuTab = async (e) => {
