@@ -178,7 +178,7 @@
                     </div>
                     <div class="min-w-0 flex-1 cursor-pointer" onclick="openAnnouncementPopup(true)">
                         <div class="flex items-center gap-2">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-600 text-white px-2 py-0.5 rounded">PENGUMUMAN</span>
+                            <span id="sticky-announcement-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-600 text-white px-2 py-0.5 rounded">PENGUMUMAN</span>
                             <h4 id="sticky-announcement-title" class="text-xs sm:text-sm font-extrabold text-navy-900 truncate"></h4>
                         </div>
                         <p id="sticky-announcement-text" class="text-xs text-slate-700 truncate mt-0.5"></p>
@@ -310,18 +310,18 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: POP-UP PENGUMUMAN SEKTOR                                     -->
+    <!-- MODAL 1: POP-UP PENGUMUMAN SEKTOR (MENYOKONG SEHINGGA 5 AKTIF)        -->
     <!-- ===================================================================== -->
     <div id="announcement-popup-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 modal-backdrop no-print">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-navy-200 overflow-hidden modal-panel flex flex-col max-h-[90vh]">
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-navy-200 overflow-hidden modal-panel flex flex-col max-h-[90vh]">
             <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center">
                         <i class="fa-solid fa-bullhorn text-sm"></i>
                     </span>
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Makluman Sektor</span>
-                        <h3 id="popup-ann-title" class="text-base font-extrabold leading-tight">PENGUMUMAN</h3>
+                        <span id="popup-ann-count-label" class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Makluman Sektor</span>
+                        <h3 id="popup-ann-title" class="text-base font-extrabold leading-tight">PENGUMUMAN SEKTOR</h3>
                     </div>
                 </div>
                 <button onclick="closeAnnouncementPopup()" class="text-blue-200 hover:text-white p-1.5 rounded-lg hover:bg-navy-800 transition cursor-pointer">
@@ -329,13 +329,8 @@
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-4">
-                <div id="popup-ann-image-container" class="hidden rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                    <img id="popup-ann-image" src="" alt="Gambar Pengumuman" class="w-full max-h-80 object-contain mx-auto">
-                </div>
-                <div id="popup-ann-text-container" class="bg-navy-50/70 border border-navy-100 rounded-xl p-4">
-                    <p id="popup-ann-text" class="text-sm text-navy-900 whitespace-pre-line leading-relaxed font-medium"></p>
-                </div>
+            <div id="popup-ann-list-container" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+                <!-- Dijana secara dinamik untuk semua pengumuman aktif (maksimum 5) -->
             </div>
 
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
@@ -489,6 +484,46 @@
                         <input type="text" id="hybrid-perkara"
                                placeholder="Contoh: Mesyuarat Penyelarasan Kurikulum Pendidikan Khas Bil. 2"
                                class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Catatan (Sekiranya Ada)</label>
+                        <textarea id="hybrid-notes" rows="2"
+                                  placeholder="Maklumat tambahan (pilihan)..."
+                                  class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-700"></textarea>
+                    </div>
+                </div>
+
+                <!-- PECAHAN BORANG 2: TIADA DI PEJABAT (URUSAN PERIBADI) -->
+                <div id="personal-out-fields" class="hidden space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Masa *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Dari *</label>
+                                <input type="time" id="personal-time-start"
+                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Hingga *</label>
+                                <input type="time" id="personal-time-end"
+                                       class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm font-semibold rounded-xl px-3.5 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Sebab *</label>
+                        <input type="text" id="personal-reason"
+                               placeholder="Contoh: Urusan Bank / Klinik / Urusan Keluarga"
+                               class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Lokasi *</label>
+                        <input type="text" id="personal-location"
+                               placeholder="Contoh: Hospital Putrajaya / Pejabat Pos / Bandar"
+                               class="w-full bg-slate-50 border border-slate-200 text-navy-900 text-sm rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-700">
                     </div>
 
                     <div>
@@ -762,9 +797,9 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navy-900">
-                                    Senarai Slot Pengumuman Sektor (Maksimum 5 Pengumuman)
+                                    Senarai Slot Pengumuman Sektor (Boleh Aktifkan Lebih Dari 1 • Maksimum 5)
                                 </h4>
-                                <p class="text-[11px] text-slate-600">Pilih pengumuman yang hendak diaktifkan pada paparan hadapan atau klik Edit untuk buka ruangan kemaskini di bawah kotak.</p>
+                                <p class="text-[11px] text-slate-600">Anda boleh mengaktifkan lebih daripada satu pengumuman serentak (maksimum 5 slot) untuk dipaparkan di halaman utama.</p>
                             </div>
                             <button type="button" onclick="deactivateAllAnnouncements()"
                                     class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition cursor-pointer">
@@ -1225,8 +1260,8 @@
             };
         }
 
-        function getActiveAnnouncement() {
-            return announcementSlots.find(s => s.active && (s.text || s.imageUrl)) || null;
+        function getActiveAnnouncements() {
+            return announcementSlots.filter(s => s.active && (s.text || s.imageUrl)).slice(0, 5);
         }
 
         function setupPWAManifest(logoPath) {
@@ -1319,20 +1354,18 @@
             text.textContent = connected ? 'Tersambung (Semua Peranti)' : 'Mod Sesi Semasa';
         }
 
-        function normalizeAnnouncementSlotsFromData(data) {
-            if (Array.isArray(data.slots) && data.slots.length === 5) {
-                return data.slots.map((s, idx) => ({
-                    slot: idx + 1,
-                    active: Boolean(s.active),
-                    mode: s.mode || 'TEXT_AND_IMAGE',
-                    title: s.title || `PENGUMUMAN SEKTOR #${idx + 1}`,
-                    text: s.text || '',
-                    imageUrl: s.imageUrl || '',
-                    updatedAt: s.updatedAt || ''
-                }));
+        function normalizeAnnouncementPayload(data) {
+            if (Array.isArray(data.slots) && data.slots.length > 0) {
+                const base = createDefaultAnnouncementSlots();
+                for (let i = 0; i < 5; i++) {
+                    if (data.slots[i]) {
+                        base[i] = { ...base[i], ...data.slots[i], slot: i + 1 };
+                    }
+                }
+                return base;
             }
             const base = createDefaultAnnouncementSlots();
-            if (data.title || data.text || data.imageUrl) {
+            if (data.title || data.text || data.imageUrl || data.active) {
                 base[0] = {
                     slot: 1,
                     active: Boolean(data.active),
@@ -1369,7 +1402,7 @@
                         const customTabs = data.items.filter(t => !t.locked);
                         menuTabs = [...DEFAULT_TABS, ...customTabs];
                     } else if (id === 'announcement') {
-                        announcementSlots = normalizeAnnouncementSlotsFromData(data);
+                        announcementSlots = normalizeAnnouncementPayload(data);
                     } else if (id === 'form_options') {
                         customFormOptions = {
                             hybridItems: Array.isArray(data.hybridItems) ? data.hybridItems : [],
@@ -1397,6 +1430,10 @@
                 populateAdminFilterOptions();
                 renderDynamicTabs();
                 renderAllViews();
+                if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+                    renderAnnouncementSlotsList();
+                    renderAdminCustomOptionsList();
+                }
             }, (error) => {
                 console.error("Ralat konfigurasi masa nyata:", error);
             });
@@ -1404,8 +1441,11 @@
             const annDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'spi_config', 'announcement');
             onSnapshot(annDocRef, (docSnap) => {
                 if (docSnap.exists()) {
-                    announcementSlots = normalizeAnnouncementSlotsFromData(docSnap.data());
+                    announcementSlots = normalizeAnnouncementPayload(docSnap.data());
                     applyAnnouncementUI();
+                    if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+                        renderAnnouncementSlotsList();
+                    }
                 }
             }, (err) => {
                 console.warn("Ralat pendengar dokumen pengumuman:", err);
@@ -1434,13 +1474,8 @@
                 snapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     if (docSnap.id === '__SYSTEM_ANNOUNCEMENT__' || data.isAnnouncementRecord) {
-                        const incomingSlots = normalizeAnnouncementSlotsFromData(data);
-                        const incomingActive = incomingSlots.find(s => s.active);
-                        const currentActive = getActiveAnnouncement();
-                        if (!currentActive || (incomingActive && incomingActive.updatedAt >= currentActive.updatedAt) || (!incomingActive && data.updatedAt)) {
-                            announcementSlots = incomingSlots;
-                            applyAnnouncementUI();
-                        }
+                        announcementSlots = normalizeAnnouncementPayload(data);
+                        applyAnnouncementUI();
                         return;
                     }
                     if (data.date === dateStr) {
@@ -1473,37 +1508,51 @@
         }
 
         // ---------------------------------------------------------------------
-        // 4. PENGUMUMAN POP-UP & STICKY BANNER (5 SLOT)
+        // 4. PENGUMUMAN POP-UP & STICKY BANNER (MENYOKONG SEHINGGA 5 AKTIF)
         // ---------------------------------------------------------------------
         function applyAnnouncementUI() {
             const stickyBar = document.getElementById('sticky-announcement-bar');
-            const activeAnn = getActiveAnnouncement();
+            const activeList = getActiveAnnouncements();
 
-            if (!activeAnn) {
+            if (activeList.length === 0) {
                 stickyBar.classList.add('hidden');
                 return;
             }
 
             stickyBar.classList.remove('hidden');
-            document.getElementById('sticky-announcement-title').textContent = activeAnn.title || 'PENGUMUMAN SEKTOR';
+            const primaryAnn = activeList[0];
+
+            const badgeEl = document.getElementById('sticky-announcement-badge');
+            badgeEl.textContent = activeList.length > 1
+                ? `${activeList.length} PENGUMUMAN AKTIF`
+                : 'PENGUMUMAN';
+
+            document.getElementById('sticky-announcement-title').textContent = activeList.length > 1
+                ? activeList.map(a => a.title || `Pengumuman #${a.slot}`).join('  •  ')
+                : (primaryAnn.title || 'PENGUMUMAN SEKTOR');
 
             const stickyTextEl = document.getElementById('sticky-announcement-text');
-            if (activeAnn.mode === 'IMAGE_ONLY') {
+            if (activeList.length > 1) {
+                stickyTextEl.textContent = `Terdapat ${activeList.length} makluman aktif. Klik butang Lihat untuk membaca semua pengumuman.`;
+            } else if (primaryAnn.mode === 'IMAGE_ONLY') {
                 stickyTextEl.textContent = 'Klik butang Lihat untuk paparan poster pengumuman penuh.';
             } else {
-                stickyTextEl.textContent = activeAnn.text || '';
+                stickyTextEl.textContent = primaryAnn.text || '';
             }
 
             const thumbWrap = document.getElementById('sticky-announcement-thumb-wrap');
             const thumbImg = document.getElementById('sticky-announcement-thumb');
-            if (activeAnn.imageUrl && activeAnn.mode !== 'TEXT_ONLY') {
-                thumbImg.src = activeAnn.imageUrl;
+            const firstWithImg = activeList.find(a => a.imageUrl && a.mode !== 'TEXT_ONLY');
+            if (firstWithImg) {
+                thumbImg.src = firstWithImg.imageUrl;
                 thumbWrap.classList.remove('hidden');
             } else {
                 thumbWrap.classList.add('hidden');
             }
 
-            const currentVersion = activeAnn.updatedAt || `${activeAnn.slot}_${activeAnn.title}_${activeAnn.text}_${activeAnn.imageUrl}`;
+            const currentVersion = activeList
+                .map(a => `${a.slot}:${a.updatedAt || ''}:${a.title}:${a.text}:${a.imageUrl}`)
+                .join('|');
             if (lastSeenAnnouncementVersion !== currentVersion) {
                 lastSeenAnnouncementVersion = currentVersion;
                 openAnnouncementPopup(false);
@@ -1511,31 +1560,51 @@
         }
 
         window.openAnnouncementPopup = (manual = false) => {
-            const activeAnn = getActiveAnnouncement();
-            if (!activeAnn && !manual) return;
-            const targetAnn = activeAnn || announcementSlots[activeEditingSlotIndex];
-            if (!targetAnn) return;
+            const activeList = getActiveAnnouncements();
+            if (activeList.length === 0 && !manual) return;
+            const displayList = activeList.length > 0
+                ? activeList
+                : (announcementSlots[activeEditingSlotIndex] ? [announcementSlots[activeEditingSlotIndex]] : []);
+            if (displayList.length === 0) return;
 
-            document.getElementById('popup-ann-title').textContent = targetAnn.title || 'PENGUMUMAN SEKTOR';
+            document.getElementById('popup-ann-count-label').textContent = displayList.length > 1
+                ? `Makluman Sektor (${displayList.length} Pengumuman Aktif)`
+                : 'Makluman Sektor';
+            document.getElementById('popup-ann-title').textContent = displayList.length > 1
+                ? 'PENGUMUMAN SEKTOR'
+                : (displayList[0].title || 'PENGUMUMAN SEKTOR');
 
-            const imgBox = document.getElementById('popup-ann-image-container');
-            const imgEl = document.getElementById('popup-ann-image');
-            const textBox = document.getElementById('popup-ann-text-container');
-            const textEl = document.getElementById('popup-ann-text');
-
-            if (targetAnn.imageUrl && targetAnn.mode !== 'TEXT_ONLY') {
-                imgEl.src = targetAnn.imageUrl;
-                imgBox.classList.remove('hidden');
-            } else {
-                imgBox.classList.add('hidden');
-            }
-
-            if (targetAnn.text && targetAnn.mode !== 'IMAGE_ONLY') {
-                textEl.textContent = targetAnn.text;
-                textBox.classList.remove('hidden');
-            } else {
-                textBox.classList.add('hidden');
-            }
+            const listContainer = document.getElementById('popup-ann-list-container');
+            listContainer.innerHTML = displayList.map((ann, idx) => {
+                const showImg = Boolean(ann.imageUrl && ann.mode !== 'TEXT_ONLY');
+                const showText = Boolean(ann.text && ann.mode !== 'IMAGE_ONLY');
+                return `
+                    <div class="rounded-2xl border border-navy-200 bg-white overflow-hidden shadow-xs">
+                        <div class="bg-navy-50 px-4 py-2.5 border-b border-navy-100 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[10px] font-extrabold uppercase bg-amber-500 text-white px-2 py-0.5 rounded flex-shrink-0">
+                                    #${idx + 1}
+                                </span>
+                                <h4 class="text-xs sm:text-sm font-extrabold text-navy-900 truncate">
+                                    ${ann.title || `PENGUMUMAN SEKTOR #${ann.slot}`}
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            ${showImg ? `
+                                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                                    <img src="${ann.imageUrl}" alt="Gambar Pengumuman" class="w-full max-h-72 object-contain mx-auto">
+                                </div>
+                            ` : ''}
+                            ${showText ? `
+                                <div class="bg-navy-50/60 border border-navy-100 rounded-xl p-3.5">
+                                    <p class="text-xs sm:text-sm text-navy-900 whitespace-pre-line leading-relaxed font-medium">${ann.text}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
             document.getElementById('announcement-popup-modal').classList.remove('hidden');
         };
@@ -2639,9 +2708,9 @@
                             </div>
 
                             <div class="flex items-center gap-1.5 flex-shrink-0">
-                                <button type="button" onclick="activateAnnouncementSlot(${idx})"
-                                        class="px-2.5 py-1.5 rounded-lg ${slotObj.active ? 'bg-emerald-700 text-white' : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300'} font-bold text-xs transition cursor-pointer">
-                                    ${slotObj.active ? 'Sedang Aktif' : 'Aktifkan'}
+                                <button type="button" onclick="toggleAnnouncementSlotActive(${idx})"
+                                        class="px-2.5 py-1.5 rounded-lg ${slotObj.active ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300'} font-bold text-xs transition cursor-pointer">
+                                    ${slotObj.active ? '<i class="fa-solid fa-check mr-1"></i>Aktif (Nyahaktif)' : 'Aktifkan'}
                                 </button>
                                 <button type="button" onclick="selectAnnouncementSlotForEdit(${idx})"
                                         class="px-3 py-1.5 rounded-lg ${isEditing ? 'bg-amber-600 text-white' : 'bg-navy-900 hover:bg-navy-800 text-white'} font-bold text-xs transition flex items-center gap-1.5 cursor-pointer">
@@ -2670,23 +2739,34 @@
             renderAnnouncementSlotsList();
         };
 
-        window.activateAnnouncementSlot = async (idx) => {
+        window.toggleAnnouncementSlotActive = async (idx) => {
             const target = announcementSlots[idx];
-            if (!target || (!target.text && !target.imageUrl)) {
+            if (!target) return;
+
+            if (!target.active && !target.text && !target.imageUrl) {
                 activeEditingSlotIndex = idx;
                 renderAnnouncementSlotsList();
                 showToast(`Sila isi kandungan Slot #${idx + 1} terlebih dahulu sebelum mengaktifkannya.`, "info");
                 return;
             }
+
+            const willActivate = !target.active;
+            if (willActivate && getActiveAnnouncements().length >= 5) {
+                showToast("Maksimum 5 pengumuman sahaja boleh diaktifkan serentak.", "error");
+                return;
+            }
+
             const nowIso = new Date().toISOString();
             announcementSlots = announcementSlots.map((s, i) => ({
                 ...s,
-                active: i === idx,
+                active: i === idx ? willActivate : s.active,
                 updatedAt: i === idx ? nowIso : s.updatedAt
             }));
             await persistAllAnnouncementSlots(nowIso);
             renderAnnouncementSlotsList();
-            showToast(`Pengumuman Slot #${idx + 1} kini aktif di paparan hadapan!`);
+            showToast(willActivate
+                ? `Pengumuman Slot #${idx + 1} telah diaktifkan!`
+                : `Pengumuman Slot #${idx + 1} telah dinyahaktifkan.`, willActivate ? 'success' : 'info');
         };
 
         window.deactivateAllAnnouncements = async () => {
@@ -2820,7 +2900,7 @@
 
             announcementSlots = announcementSlots.map((s, idx) => {
                 if (idx === slotIdx) return updatedSlot;
-                return makeActive ? { ...s, active: false } : s;
+                return s;
             });
 
             try {
